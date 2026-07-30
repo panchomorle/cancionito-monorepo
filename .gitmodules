@@ -1,0 +1,4 @@
+[submodule "api-dotnet"]
+	path = api-dotnet
+	url = https://github.com/andrewblockernst/cancionito.NET.git
+	branch = monorepo-version
