@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # 1. API en .NET
+  api-dotnet:
+    build: ./api-dotnet
+    restart: always
+    ports:
+      - "${PORT_DOTNET}:${PORT_DOTNET}"
+    volumes:
+      - ./api-dotnet/Data/cancionito.db:/cancionito/Data/cancionito.db
+
+  # 2. Instancia de n8n
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: always
+    ports:
+      - "${PORT_N8N}:${PORT_N8N}"
+    environment:
+      - N8N_PORT=${PORT_N8N}
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:${PORT_N8N}/
+      - GENERIC_TIMEZONE=${TIMEZONE}
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+
+  # 3. Microservicio de Baileys (WhatsApp)
+  whatsapp-service:
+    build: ./whatsapp-service
+    restart: always
+    ports:
+      - "${PORT_WHATSAPP}:${PORT_WHATSAPP}"
+    environment:
+      - PORT=${PORT_WHATSAPP}
+      - N8N_WEBHOOK_URL=http://n8n:${PORT_N8N}/webhook/whatsapp-in
+    volumes:
+      - ./whatsapp-service/auth_info:/app/auth_info
+    depends_on:
+      - n8n

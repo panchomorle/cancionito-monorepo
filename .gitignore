@@ -1,0 +1,15 @@
+# Secretos y variables de entorno
+.env
+*.env
+
+# Sesión de WhatsApp
+whatsapp-service/auth_info/
+whatsapp-service/node_modules/
+whatsapp-service/.env
+whatsapp-service/wa-logs.txt
+
+
+# Archivos compilados y datos locales de la API
+api-dotnet/bin/
+api-dotnet/obj/
+api-dotnet/Data/*.db

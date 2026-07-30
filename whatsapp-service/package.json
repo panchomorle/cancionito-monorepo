@@ -1,0 +1,21 @@
+{
+  "name": "whatsapp-service",
+  "version": "1.0.0",
+  "description": "Microservicio WhatsApp autónomo con Baileys 7.x + Express — puente bidireccional hacia n8n",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "latest",
+    "express": "^4.21.0",
+    "pino": "^9.0.0",
+    "pino-pretty": "^13.0.0",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
